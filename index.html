@@ -67,7 +67,7 @@ main{padding:14px max(3vw,12px) 90px;max-width:1500px;margin:0 auto}
 .sid img{height:64px;width:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
 .sid h2{margin:0;font-size:28px;line-height:1.05;font-weight:600}
 .sid p{margin:2px 0 0;color:var(--mute);font-size:13px}
-.hint{font-size:13px;color:var(--mute);margin:0 0 10px}
+.hint{font-size:18px;font-weight:600;color:var(--red);margin:0 0 10px}
 .view{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff;max-height:calc(100vh - 230px);min-height:300px}
 .grp{position:relative;margin:0 auto}
 .ph{position:absolute}
@@ -93,7 +93,7 @@ main{padding:14px max(3vw,12px) 90px;max-width:1500px;margin:0 auto}
 .btn.pri{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 .btn.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
 .empty{padding:60px 20px;text-align:center;color:var(--mute)}
-@media(max-width:600px){.top{position:static}.hint{font-size:12px}.sid h2{font-size:22px}.sid img{height:48px}h1{font-size:17px}.view{max-height:none}}
+@media(max-width:600px){.top{position:static}.hint{font-size:16px}.sid h2{font-size:22px}.sid img{height:48px}h1{font-size:17px}.view{max-height:none}}
 </style>
 <main>
   <div class="bar">
@@ -104,7 +104,7 @@ main{padding:14px max(3vw,12px) 90px;max-width:1500px;margin:0 auto}
     <button class="btn" id="bShowAll">全部翻開</button>
     <button class="btn" id="bHideAll">全部遮住</button>
   </div>
-  <p class="hint" id="hint">點深色貼紙翻開答案；翻開後再點一下＝標記答錯（紅框），再點一下取消。鍵盤：← → 換張、空白鍵翻開全部。</p>
+  <p class="hint" id="hint">點一下會出現答案</p>
   <div class="view" id="view"><div class="grp" id="grp"></div></div>
 </main>
 <nav class="nav" id="nav">
@@ -203,7 +203,7 @@ function render(){
   $('#thumb').src=g.thumb;
   $('#pos').textContent=(st.i+1)+' / '+st.deck.length;syncJump();
   $('#hint').textContent=st.mode==='slide'
-    ?'點深色貼紙翻開答案；翻開後再點一下＝標記答錯（紅框），再點一下取消。鍵盤：← → 換張、空白鍵全部翻開。'
+    ?'點一下會出現答案'
     :'橘色閃爍的貼紙就是這一題。先想答案，再按「翻開答案」或直接點貼紙；按「答對／答錯」進下一題。鍵盤：空白鍵翻開、J 答對、K 答錯。';
   const html=g.P.map((p,pi)=>{
     const covers=p.L.map((l,li)=>{
