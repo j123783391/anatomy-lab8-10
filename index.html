@@ -86,12 +86,6 @@ main{padding:14px max(3vw,12px) 90px;max-width:1500px;margin:0 auto}
 .cv.target:not(.open){background:#d98c00;animation:pulse 1.3s ease-in-out infinite}
 .cv.target:not(.open)::after{color:#fff}
 .cv.target.open{box-shadow:inset 0 0 0 3px #d98c00}
-.cv .ans{display:none}
-.cv.open{z-index:3}
-.cv.open .ans{display:block;position:absolute;top:50%;transform:translateY(-50%);white-space:nowrap;background:rgba(255,255,255,.96);color:#c62828;font:700 max(15px,calc(var(--w,1000px)*.017))/1.15 "IBM Plex Sans","Noto Sans TC",sans-serif;padding:.12em .4em;border-radius:5px;box-shadow:0 1px 4px rgba(0,0,0,.3);pointer-events:none}
-.cv.open .ans.l{left:0}.cv.open .ans.r{right:0}
-.cv.wrong.open .ans{box-shadow:0 0 0 3px var(--red),0 1px 4px rgba(0,0,0,.3)}
-.cv.wrong.open .ans::before{content:"✗ "}
 @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(217,140,0,.35)}}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:#777;font-size:14px;pointer-events:none}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--panel);border-top:1px solid var(--line);padding:8px max(3vw,12px);display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
@@ -110,7 +104,7 @@ main{padding:14px max(3vw,12px) 90px;max-width:1500px;margin:0 auto}
     <button class="btn" id="bShowAll">全部翻開</button>
     <button class="btn" id="bHideAll">全部遮住</button>
   </div>
-  <p class="hint" id="hint">點一下深色貼紙＝出現答案（紅字）；再點一下＝標記答錯（紅框），再點一下取消。鍵盤：← → 換張、空白鍵全部翻開。</p>
+  <p class="hint" id="hint">點深色貼紙翻開答案；翻開後再點一下＝標記答錯（紅框），再點一下取消。鍵盤：← → 換張、空白鍵翻開全部。</p>
   <div class="view" id="view"><div class="grp" id="grp"></div></div>
 </main>
 <nav class="nav" id="nav">
@@ -209,7 +203,7 @@ function render(){
   $('#thumb').src=g.thumb;
   $('#pos').textContent=(st.i+1)+' / '+st.deck.length;syncJump();
   $('#hint').textContent=st.mode==='slide'
-    ?'點一下深色貼紙＝出現答案（紅字）；再點一下＝標記答錯（紅框），再點一下取消。鍵盤：← → 換張、空白鍵全部翻開。'
+    ?'點深色貼紙翻開答案；翻開後再點一下＝標記答錯（紅框），再點一下取消。鍵盤：← → 換張、空白鍵全部翻開。'
     :'橘色閃爍的貼紙就是這一題。先想答案，再按「翻開答案」或直接點貼紙；按「答對／答錯」進下一題。鍵盤：空白鍵翻開、J 答對、K 答錯。';
   const html=g.P.map((p,pi)=>{
     const covers=p.L.map((l,li)=>{
@@ -220,7 +214,7 @@ function render(){
       if(st.open.has(k)||preOpen)cls+=' open';
       if(st.wrong.has(k))cls+=' wrong';
       if(st.mode==='one')cls+=isT?' target':' dim';
-      return '<button class="'+cls+'" data-k="'+k+'" aria-label="標籤 '+(li+1)+'" style="left:'+l.b[0]+'%;top:'+l.b[1]+'%;width:'+l.b[2]+'%;height:'+l.b[3]+'%"><span class="ans '+(l.b[0]+l.b[2]/2<50?'l':'r')+'">'+esc(l.t)+'</span></button>';
+      return '<button class="'+cls+'" data-k="'+k+'" aria-label="標籤 '+(li+1)+'" style="left:'+l.b[0]+'%;top:'+l.b[1]+'%;width:'+l.b[2]+'%;height:'+l.b[3]+'%"></button>';
     }).join('');
     const pts=p.pt.map(q=>'<img class="pt" alt="" src="'+q.src+'" style="left:'+q.r[0]+'%;top:'+q.r[1]+'%;width:'+q.r[2]+'%;height:'+q.r[3]+'%">').join('');
     return '<div class="ph" style="left:'+p.r[0]+'%;top:'+p.r[1]+'%;width:'+p.r[2]+'%;height:'+p.r[3]+'%"><div class="load">載入原圖中…</div><img alt="'+g.id+' 切片照片" src="'+p.src+'" decoding="async"><img alt="" src="'+p.ov+'">'+pts+covers+'</div>';
@@ -242,7 +236,7 @@ function size(){
   if(!st.deck.length)return;
   const g=st.deck[st.i].g,v=$('#view'),grp=$('#grp');
   const W=(v.clientWidth)*st.zoom;
-  grp.style.width=W+'px';grp.style.height=(W/g.ar)+'px';grp.style.setProperty('--w',W+'px');
+  grp.style.width=W+'px';grp.style.height=(W/g.ar)+'px';
 }
 function preload(){
   const n=st.deck[st.i+1];if(!n)return;
